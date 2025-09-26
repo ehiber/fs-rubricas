@@ -1,0 +1,86 @@
+name: "Módulo 1 - HTML/CSS Accesibilidad y SEO"
+minPercentToPass: 70
+checks:
+  - id: "estructura"
+    description: "Proyecto base: index.html y styles.css"
+    max: 10
+    type: "file"
+    file: "index.html"
+    mustInclude:
+      - "<!DOCTYPE html>"
+      - "<html"
+      - "<head>"
+      - "<body>"
+  - id: "viewport"
+    description: "Mobile-first: meta viewport"
+    max: 5
+    type: "file"
+    file: "index.html"
+    mustInclude:
+      - '<meta name="viewport" content="width=device-width, initial-scale=1">'
+  - id: "semantic"
+    description: "HTML semántico (header, main/section/article, footer)"
+    max: 10
+    type: "file"
+    file: "index.html"
+    regex:
+      - { label: "header", pattern: "<header\\b", mustMatch: true }
+      - { label: "footer", pattern: "<footer\\b", mustMatch: true }
+      - { label: "main/section/article", pattern: "<(main|section|article)\\b", mustMatch: true }
+  - id: "accesibilidad"
+    description: "Accesibilidad: aria-label y alt"
+    max: 15
+    type: "file"
+    file: "index.html"
+    regex:
+      - { label: "aria-label en botones", pattern: "<button[^>]*aria-label=\\\"", flags: "i", mustMatch: true }
+      - { label: "img con alt", pattern: "<img[^>]*alt=\\\"", flags: "i", mustMatch: true }
+  - id: "schema_imageobject"
+    description: "SEO/GEO: Schema.org ImageObject en JSON-LD"
+    max: 15
+    type: "file"
+    file: "index.html"
+    mustInclude:
+      - '"@context": "https://schema.org"'
+      - '"@type": "ImageObject"'
+    regex:
+      - { label: "url", pattern: '"url"\\s*:\\s*"', mustMatch: true }
+      - { label: "author", pattern: '"author"\\s*:\\s*"', mustMatch: true }
+  - id: "flexbox"
+    description: "Patrón de layout: Flexbox"
+    max: 10
+    type: "file"
+    file: "styles.css"
+    mustInclude:
+      - "display: flex"
+  - id: "anti-patrones"
+    description: "Evitar float e inline-block"
+    max: 10
+    type: "file"
+    file: "styles.css"
+    mustNotInclude:
+      - "float:"
+      - "display: inline-block"
+  - id: "bem"
+    description: "Metodología BEM en clases"
+    max: 10
+    type: "file"
+    file: "index.html"
+    regex:
+      - { label: "BEM básico", pattern: 'class="[^"]*(\\b[a-z0-9]+(__[a-z0-9]+){1,2}(|--[a-z0-9-]+))', flags: "i", mustMatch: true }
+  - id: "dry"
+    description: "CSS DRY (evitar duplicados obvios)"
+    max: 5
+    type: "file"
+    file: "styles.css"
+    regex:
+      - { label: "evitar reglas duplicadas simples", pattern: "(\\.\\w+[^{]+\\{[^}]+\\})[\\s\\S]*\\1", flags: "i", mustMatch: false }
+  - id: "readme"
+    description: "README con instrucciones y aprendizaje"
+    max: 10
+    type: "file"
+    file: "README.md"
+    mustInclude:
+      - "Instalación"
+      - "Uso"
+      - "Decisiones de diseño"
